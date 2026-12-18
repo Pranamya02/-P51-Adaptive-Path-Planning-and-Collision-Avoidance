@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SafePath India: Adaptive Path Planning for Unstructured Roads</title>
+<meta name="claude:search" content="Project website for an adaptive path planning and collision avoidance system for autonomous vehicles on unstructured Indian roads. It has a live simulation demo with five Indian road scenarios and lets you load your own road video, which the in-browser perception, prediction and planner adapt to. It also explains the MATLAB, Simulink, RoadRunner, Automated Driving Toolbox, Deep Learning Toolbox and Navigation Toolbox stack.">
+<style>
+:root{--bg:#f6f7f9;--fg:#14181f;--mut:#5b6573;--card:#fff;--line:#dde1e7;--acc:#e8590c;--acc2:#0b7285;--ok:#2b8a3e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--fg:#e8ebf0;--mut:#98a2b0;--card:#171b22;--line:#262c36;--acc:#ff8a3d;--acc2:#3bc9db;--ok:#51cf66}}
+:root[data-theme="dark"]{--bg:#0e1116;--fg:#e8ebf0;--mut:#98a2b0;--card:#171b22;--line:#262c36;--acc:#ff8a3d;--acc2:#3bc9db;--ok:#51cf66}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+nav{display:flex;gap:18px;align-items:center;padding:14px 0;flex-wrap:wrap;font-size:14px}
+nav b{margin-right:auto;font-size:16px}nav a{color:var(--mut);text-decoration:none}nav a:hover{color:var(--acc)}
+.hero{padding:48px 0 30px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:3px 12px}
+h1{font-size:clamp(30px,5.5vw,54px);line-height:1.1;margin:16px 0 14px;letter-spacing:-.02em}
+h1 span{color:var(--acc)}
+h2{font-size:clamp(24px,3.5vw,32px);margin:0 0 8px;letter-spacing:-.01em}
+p.lead{font-size:18px;color:var(--mut);max-width:720px;margin:0 0 22px}
+section{padding:44px 0}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:600 14px inherit;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 4px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:14px}
+.card .n{font-size:12px;color:var(--acc2);font-weight:700;letter-spacing:.06em}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.pipe span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:14px}
+.pipe i{color:var(--mut);font-style:normal}
+.demo{display:grid;gap:16px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+@media(max-width:860px){.demo{grid-template-columns:1fr}}
+canvas{width:100%;height:auto;border-radius:12px;background:#1b1f26;display:block;border:1px solid var(--line)}
+video{display:none}
+.panel{display:flex;flex-direction:column;gap:12px}
+label{font-size:13px;color:var(--mut);display:block}
+select,input[type=file]{width:100%;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tile small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.tile b{font-size:18px;font-variant-numeric:tabular-nums}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;overflow-x:auto;margin:0;line-height:1.5}
+.note{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+ul.ck{padding-left:20px;color:var(--mut);margin:8px 0 0}ul.ck li{margin:4px 0}
+footer{padding:30px 0 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>🚗 SafePath India</b><a href="#demo">Live demo</a><a href="#pipeline">Pipeline</a><a href="#stack">Tech stack</a><a href="#scenarios">Scenarios</a><a href="#metrics">Metrics</a></nav>
+
+<header class="hero">
+<span class="tag">P51 · Robotics &amp; Drones</span>
+<h1>Adaptive path planning for <span>unstructured Indian roads</span></h1>
+<p class="lead">No lane markings, mixed traffic, cattle, pushcarts and informal merges. SafePath treats the road as free space with risk, predicts how everyone moves, and replans a collision-free path every cycle.</p>
+<a class="btn" href="#demo">Run the live demo</a> <a class="btn ghost" href="#stack">See the MATLAB stack</a>
+</header>
+
+<section id="demo">
+<h2>Live demo: simulation or your own video</h2>
+<p class="lead" style="font-size:16px">Pick one of five Indian road scenarios, or load a dashcam video. The detector, tracker, predictor and planner below recalibrate to whatever video you give them.</p>
+<div class="demo">
+<div><canvas id="cv" width="640" height="360"></canvas><video id="vid" muted loop playsinline></video>
+<p class="note" id="status">Mode: simulation. Green = chosen path, faint lines = candidate paths, circles = predicted positions that widen with time.</p></div>
+<div class="panel">
+<div><label for="scen">Scenario</label><select id="scen">
+<option value="village">1 · Unmarked village road</option><option value="junction">2 · Unsignalled urban intersection</option><option value="highway">3 · Highway merge, slow vehicles</option><option value="market">4 · Dense market, mixed traffic</option><option value="cattle">5 · Sudden cattle crossing</option></select></div>
+<div><label for="file">Load a real road video (dashcam, forward-facing)</label><input type="file" id="file" accept="video/*"></div>
+<div class="row"><button class="btn ghost" id="simBtn">Use simulation</button><button class="btn ghost" id="pauseBtn">Pause</button><button class="btn ghost" id="resetBtn">Restart</button></div>
+<div><label>Prediction horizon: <span id="hzv">3.0</span> s</label><input type="range" id="hz" min="1" max="5" step=".5" value="3"></div>
+<div><label>Safety margin: <span id="mgv">14</span> px</label><input type="range" id="mg" min="4" max="40" value="14"></div>
+<div><label>Video motion sensitivity (σ): <span id="sensv">2.5</span></label><input type="range" id="sens" min="1" max="6" step=".1" value="2.5"></div>
+<div><label>Ignore sky / top of frame: <span id="skyv">30</span>%</label><input type="range" id="sky" min="0" max="60" value="30"></div>
+<label><input type="checkbox" id="auto" checked> Auto-adapt threshold to each video</label>
+</div></div>
+<div class="tiles" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+<div class="tile"><small>Decision state</small><b id="mState">CRUISE</b></div>
+<div class="tile"><small>Replan latency (mean / p95)</small><b id="mLat">–</b></div>
+<div class="tile"><small>Min TTC (approx)</small><b id="mTtc">–</b></div>
+<div class="tile"><small>Smoothness (RMS Δ)</small><b id="mSm">–</b></div>
+<div class="tile"><small>Collisions</small><b id="mCol">0</b></div>
+<div class="tile"><small>Tracked agents</small><b id="mTr">0</b></div>
+</div>
+<p class="note" style="margin-top:14px">Calibration exported for MATLAB (paste into your script so the Simulink model uses the same settings):</p>
+<pre id="cfg"></pre>
+<p class="note">Browser perception uses motion segmentation so it runs anywhere. It is a stand-in for the YOLO detector and radar/LiDAR fusion you run in MATLAB. Moving-camera footage is noisier, so raise sensitivity or the sky mask if boxes flicker.</p>
+</section>
+
+<section id="pipeline">
+<h2>Pipeline (10 Hz closed loop)</h2>
+<div class="pipe"><span>Camera · LiDAR · Radar</span><i>→</i><span>Fusion &amp; tracking</span><i>→</i><span>Motion prediction</span><i>→</i><span>Risk map</span><i>→</i><span>Decision logic</span><i>→</i><span>Trajectory planner</span><i>→</i><span>Controller</span><i>→</i><span>Vehicle model</span></div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Perceive</h3><p>Detect rickshaws, pushcarts, pedestrians, animals and two-wheelers. Keep the class label, because it sets how uncertain the prediction is.</p></div>
+<div class="card"><h3>Predict</h3><p>Three-second horizon with uncertainty that grows with time and is wider for animals, pedestrians and bikes.</p></div>
+<div class="card"><h3>Plan</h3><p>Sample candidate paths in free space and pick the one with the lowest risk, jerk, offset and curvature cost. Replan every cycle.</p></div>
+<div class="card"><h3>Decide</h3><p>Cruise, nudge, yield or creep, and emergency brake. Creeping is how it negotiates unsignalled junctions and informal merges.</p></div>
+</div>
+</section>
+
+<section id="stack">
+<h2>Tech stack</h2>
+<div class="grid" style="margin-top:12px">
+<div class="card"><div class="n">01</div><h3>MATLAB</h3><p>Orchestration, Monte Carlo batches, metrics scripts and plots for the report.</p></div>
+<div class="card"><div class="n">02</div><h3>Simulink</h3><p>Closed loop: perception, prediction, planner, controller and a kinematic bicycle vehicle model.</p></div>
+<div class="card"><div class="n">03</div><h3>RoadRunner</h3><p>Unmarked village road and signal-free urban intersection scenes, exported to the simulator.</p></div>
+<div class="card"><div class="n">04</div><h3>Automated Driving Toolbox</h3><p>Radar, LiDAR and vision sensor models, plus multiObjectTracker for fusion.</p></div>
+<div class="card"><div class="n">05</div><h3>Deep Learning Toolbox</h3><p>YOLO detector trained on the India Driving Dataset and an LSTM trajectory predictor.</p></div>
+<div class="card"><div class="n">06</div><h3>Navigation Toolbox</h3><p>trajectoryOptimalFrenet for local planning and plannerHybridAStar as the blocked-road fallback.</p></div>
+</div>
+</section>
+
+<section id="scenarios">
+<h2>Validation scenarios</h2>
+<div class="grid" style="margin-top:12px" id="scGrid"></div>
+</section>
+
+<section id="metrics">
+<h2>Metrics and deliverables</h2>
+<p class="note">Targets for the MATLAB/Simulink runs (30 to 50 randomized trials per scenario). Fill in your measured values when you have them.</p>
+<div class="scroll"><table><tr><th>Metric</th><th>Target</th></tr>
+<tr><td>Collision rate</td><td>0 % across all trials</td></tr>
+<tr><td>Replanning latency</td><td>mean &lt; 100 ms</td></tr>
+<tr><td>Min time-to-collision</td><td>&gt; 1.5 s</td></tr>
+<tr><td>Path smoothness</td><td>low peak curvature and RMS jerk</td></tr>
+<tr><td>Scenario completion rate</td><td>≥ 95 %</td></tr>
+<tr><td>Prediction error (ADE / FDE)</td><td>LSTM beats constant-velocity baseline</td></tr></table></div>
+<ul class="ck"><li>Simulink and MATLAB models, plus two RoadRunner scenes</li><li>Five scenarios with performance plots and a metrics table</li><li>Short technical report and a demo video with chase and bird’s-eye views</li></ul>
+</section>
+<footer>SafePath India · built for MATLAB, Simulink, RoadRunner, Automated Driving Toolbox, Deep Learning Toolbox and Navigation Toolbox.</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),cv=$("#cv"),ctx=cv.getContext("2d"),W=640,H=360,ey=310,E=2.2;
+const vid=$("#vid"),sm=document.createElement("canvas");sm.width=80;sm.height=45;
+const sctx=sm.getContext("2d",{willReadFrequently:true});
+const R=Math.random,rr=(a,b)=>a+R()*(b-a),gs=()=>(R()+R()+R()-1.5);
+const C={rickshaw:[26,38,"#f2c200",1],cow:[24,44,"#ececec",2],ped:[10,10,"#ff7a7a",2],bike:[10,26,"#6ec1ff",1.2],cart:[24,20,"#c49a6c",1],truck:[34,72,"#9a9cff",1],tractor:[30,46,"#4caf50",1],car:[24,44,"#ff9966",1]};
+const U={ped:1.5,cow:1.5,bike:1.3,cart:.8,rickshaw:1,car:.7,truck:.5,tractor:.5};
+const mk=(c,x,y,fx,fv)=>({cls:c,x,y,fx,fv,w:C[c][0],h:C[c][1]});
+const side=(c,y0,y1)=>{const L=R()<.5;return mk(c,L?-30:670,rr(y0,y1),L?rr(1.1,2):-rr(1.1,2),0)};
+const S={
+village:{road:[170,470],init:()=>[mk("tractor",450,40,0,0),mk("cart",300,-60,0,.7)],rules:[["ped",.003,()=>mk("ped",165,-10,.6,.3)],["bike",.004,()=>mk("bike",rr(200,440),-30,0,rr(.5,1.4))],["cart",.002,()=>mk("cart",rr(220,420),-40,0,.6)]]},
+junction:{road:[40,600],init:()=>[],rules:[["rickshaw",.014,()=>side("rickshaw",20,150)],["bike",.01,()=>side("bike",20,160)],["ped",.012,()=>side("ped",30,170)]]},
+highway:{road:[120,520],init:()=>[mk("truck",250,50,0,.9)],rules:[["car",.007,()=>mk("car",rr(170,470),H+40,0,rr(3,3.8))],["bike",.004,()=>mk("bike",rr(150,490),H+40,0,rr(3,4))]]},
+market:{road:[80,560],init:()=>[mk("cart",200,80,0,.3),mk("ped",330,30,.3,.1),mk("cart",430,120,0,.4)],rules:[["ped",.02,()=>side("ped",-10,150)],["cart",.01,()=>mk("cart",rr(110,530),-40,0,rr(.2,.6))],["rickshaw",.006,()=>mk("rickshaw",rr(110,530),-50,0,rr(.8,1.2))]]},
+cattle:{road:[170,470],init:()=>[],rules:[["bike",.003,()=>mk("bike",rr(200,440),-30,0,rr(.8,1.5))]],ev:()=>mk("cow",150,120,1.3,0)}
+};
+let mode="sim",scen="village",agents=[],tracks=[],cands=[],dets=[],t=0,scroll=0,sp=1,egoX=W/2,off=0,col=0,minTtc=99,evDone=0,evT=0,sq=0,sn=0,lat=[],state="CRUISE",paused=false,nid=1,pg=null,thrU=0,acc=0,last=0;
+function reset(s){scen=s;agents=S[s].init();tracks=[];t=0;sp=1;egoX=W/2;off=0;col=0;minTtc=99;evDone=0;evT=90+R()*150;sq=sn=0;lat=[]}
+function simStep(){
+const s=S[scen];scroll+=E*sp;
+for(const[c,p,f]of s.rules)if(R()<p)agents.push(f());
+if(s.ev&&!evDone&&t>evT){agents.push(s.ev());evDone=1}
+for(const a of agents){a.y+=E*sp-a.fv;a.x+=a.fx;
+if(!a.hit&&Math.abs(a.x-egoX)<(a.w+22)/2&&Math.abs(a.y-ey)<(a.h+44)/2){a.hit=1;col++}}
+agents=agents.filter(a=>a.y>-140&&a.y<H+100&&a.x>-60&&a.x<W+60);
+if(t>1500)reset(scen)}
+function simDet(){return agents.filter(a=>a.y>-20&&a.y<H+20&&R()>.05).map(a=>({x:a.x+gs()*3,y:a.y+gs()*3,w:a.w,h:a.h,cls:a.cls}))}
+function detectVideo(){
+sctx.drawImage(vid,0,0,80,45);const d=sctx.getImageData(0,0,80,45).data,g=new Float32Array(3600);
+for(let i=0;i<3600;i++)g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];
+if(!pg){pg=g;return[]}
+const df=new Float32Array(3600);let m=0,v=0,i;
+for(i=0;i<3600;i++){df[i]=Math.abs(g[i]-pg[i]);m+=df[i]}m/=3600;
+for(i=0;i<3600;i++)v+=(df[i]-m)**2;
+const k=+$("#sens").value,thr=$("#auto").checked?m+k*Math.sqrt(v/3600):k*10,y0=Math.floor(45*$("#sky").value/100);
+thrU=thr;pg=g;const mask=new Uint8Array(3600),out=[];
+for(i=y0*80;i<3600;i++)mask[i]=df[i]>thr?1:0;
+for(i=0;i<3600;i++){if(mask[i]!==1)continue;
+const q=[i];mask[i]=2;let n=0,x0=99,x1=0,y1=0,yy0=99;
+while(q.length){const c=q.pop(),cx=c%80,cy=(c/80)|0;n++;x0=Math.min(x0,cx);x1=Math.max(x1,cx);yy0=Math.min(yy0,cy);y1=Math.max(y1,cy);
+for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=cx+dx,ny=cy+dy;if(nx<0||ny<0||nx>79||ny>44)continue;const j=ny*80+nx;if(mask[j]===1){mask[j]=2;q.push(j)}}}
+if(n<5||n>900)continue;
+const w=(x1-x0+1)*8,h=(y1-yy0+1)*8;
+out.push({x:(x0+x1+1)*4,y:(yy0+y1+1)*4,w,h,cls:n<12?"ped":h>w*1.4?"bike":w>h*1.6&&n>80?"car":"rickshaw"})}
+return out}
+function track(ds){
+const used=new Set();
+for(const tr of tracks){let b=-1,bd=55;
+ds.forEach((d,i)=>{if(used.has(i))return;const k=Math.hypot(d.x-tr.x,d.y-tr.y);if(k<bd){bd=k;b=i}});
+if(b>=0){used.add(b);const d=ds[b];tr.vx=.7*tr.vx+.3*(d.x-tr.x);tr.vy=.7*tr.vy+.3*(d.y-tr.y);tr.x=d.x;tr.y=d.y;tr.w=d.w;tr.h=d.h;tr.cls=d.cls;tr.miss=0;tr.age++}
+else{tr.miss++;tr.x+=tr.vx;tr.y+=tr.vy}}
+ds.forEach((d,i)=>{if(!used.has(i))tracks.push({id:nid++,x:d.x,y:d.y,vx:0,vy:0,w:d.w,h:d.h,cls:d.cls,age:1,miss:0})});
+tracks=tracks.filter(k=>k.miss<8)}
+function plan(){
+const t0=performance.now(),hz=+$("#hz").value,mg=+$("#mg").value,ex=egoX;
+const rd=mode=="sim"?S[scen].road:[0,W],rc=(rd[0]+rd[1])/2;
+cands=[];let best=null,r0=0;
+for(let o=-150;o<=150;o+=15){let risk=0,pen=0;
+for(let k=1;k<=8;k++){const u=k/8,px=ex+o*u*u,py=ey-240*u,tt=u*hz;
+if(px<rd[0]+14||px>rd[1]-14)pen+=3;
+for(const tr of tracks){if(tr.age<3)continue;
+const qx=tr.x+tr.vx*30*tt,qy=tr.y+tr.vy*30*tt,g=mg+tt*(U[tr.cls]||1)*5,dx=(px-qx)/(tr.w/2+12+g),dy=(py-qy)/(tr.h/2+22+g);
+risk+=(C[tr.cls]?C[tr.cls][3]:1)*Math.exp(-(dx*dx+dy*dy))}}
+const cost=8*risk+4*pen+.00006*(ex+o-rc)**2+.0003*o*o+.05*Math.abs(o-off),cd={o,risk,cost};
+cands.push(cd);if(!best||cost<best.cost)best=cd;if(o==0)r0=risk}
+const prev=off;off+=(best.o-off)*.3;sq+=(off-prev)**2;sn++;
+const br=best.risk;
+state=br>1.5?"EMERGENCY BRAKE":br>.5?"YIELD / CREEP":Math.abs(off)>25?"NUDGE":"CRUISE";
+const tg=br>1.5?0:br>.5?.35:Math.abs(off)>25?.8:1;sp+=(tg-sp)*.12;
+if(mode=="sim")egoX=Math.max(rd[0]+16,Math.min(rd[1]-16,egoX+off*.035));
+for(const tr of tracks){if(tr.age<3||Math.abs(tr.x-egoX)>tr.w/2+16||tr.vy<.2)continue;
+const ttc=(ey-22-tr.h/2-tr.y)/(tr.vy*30);if(ttc>0&&ttc<minTtc)minTtc=ttc}
+lat.push(performance.now()-t0);if(lat.length>150)lat.shift()}
+const pathPts=o=>{const p=[];for(let k=0;k<=12;k++){const u=k/12;p.push([egoX+o*u*u,ey-240*u])}return p};
+function line(p){ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke()}
+function drawSim(){
+const r=S[scen].road;ctx.fillStyle="#2f3a2a";ctx.fillRect(0,0,W,H);
+ctx.fillStyle="#3b3d42";ctx.fillRect(r[0],0,r[1]-r[0],H);
+ctx.fillStyle="#2b2d31";for(let i=0;i<7;i++){const y=((i*97+scroll)%(H+40))-20,x=r[0]+20+((i*131)%(r[1]-r[0]-50));ctx.beginPath();ctx.ellipse(x,y,14,6,0,0,7);ctx.fill()}
+ctx.strokeStyle="#c9b78a";ctx.setLineDash([10,14]);ctx.lineWidth=2;ctx.lineDashOffset=-scroll;
+for(const x of[r[0],r[1]]){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}ctx.setLineDash([]);
+for(const a of agents){ctx.fillStyle=C[a.cls][2];ctx.fillRect(a.x-a.w/2,a.y-a.h/2,a.w,a.h)}}
+function overlay(){
+const hz=+$("#hz").value,mg=+$("#mg").value;ctx.lineWidth=1;
+for(const d of dets){ctx.setLineDash([3,3]);ctx.strokeStyle="rgba(255,255,255,.55)";ctx.strokeRect(d.x-d.w/2,d.y-d.h/2,d.w,d.h)}ctx.setLineDash([]);
+for(const c of cands){ctx.strokeStyle=c.risk>1?"rgba(255,80,80,.18)":"rgba(255,255,255,.14)";line(pathPts(c.o))}
+for(const tr of tracks){if(tr.age<3)continue;
+ctx.strokeStyle="#ff9f43";ctx.strokeRect(tr.x-tr.w/2,tr.y-tr.h/2,tr.w,tr.h);
+ctx.fillStyle="#ffd8a8";ctx.font="10px sans-serif";ctx.fillText(tr.cls,tr.x-tr.w/2,tr.y-tr.h/2-3);
+for(let k=1;k<=hz*2;k++){const tt=k/2;ctx.fillStyle="rgba(255,159,67,.13)";ctx.beginPath();ctx.arc(tr.x+tr.vx*30*tt,tr.y+tr.vy*30*tt,Math.max(tr.w,tr.h)/2+mg+tt*(U[tr.cls]||1)*5,0,7);ctx.fill()}}
+ctx.strokeStyle="#37e07a";ctx.lineWidth=4;line(pathPts(off));
+ctx.fillStyle="#37e07a";ctx.fillRect(egoX-11,ey-22,22,44);ctx.fillStyle="#0e1116";ctx.fillRect(egoX-8,ey-16,16,10);
+ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(8,8,200,26);ctx.fillStyle=state=="CRUISE"?"#37e07a":state=="NUDGE"?"#74c0fc":"#ffa94d";ctx.font="bold 13px sans-serif";ctx.fillText(state+"  ·  speed "+Math.round(sp*100)+"%",16,26)}
+function pct(a,p){const s=[...a].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(s.length*p))]||0}
+function hud(){
+$("#mState").textContent=state;
+const mean=lat.reduce((a,b)=>a+b,0)/(lat.length||1);
+$("#mLat").textContent=mean.toFixed(1)+" / "+pct(lat,.95).toFixed(1)+" ms";
+$("#mTtc").textContent=minTtc>90?"–":minTtc.toFixed(1)+" s";
+$("#mSm").textContent=sn?Math.sqrt(sq/sn).toFixed(2)+" px":"–";
+$("#mCol").textContent=mode=="sim"?col:"n/a";
+$("#mTr").textContent=tracks.filter(k=>k.age>=3).length;
+const v=mode=="video";
+$("#cfg").textContent="cfg.source      = '"+(v?"video":"roadrunner")+"';\ncfg.resolution  = ["+(v?vid.videoWidth+" "+vid.videoHeight:"640 360")+"];\ncfg.fps         = 30;\ncfg.motionSigma = "+$("#sens").value+";"+(v?"   % auto thr ~ "+thrU.toFixed(1):"")+"\ncfg.skyMaskPct  = "+$("#sky").value+";\ncfg.horizon_s   = "+$("#hz").value+";\ncfg.margin_px   = "+$("#mg").value+";"}
+function step(){
+t++;
+if(mode=="sim"){simStep();drawSim();dets=simDet()}
+else{ctx.drawImage(vid,0,0,W,H);dets=detectVideo()}
+track(dets);plan();overlay();if(t%6==0)hud()}
+function loop(ts){requestAnimationFrame(loop);if(paused){last=ts;return}
+acc+=Math.min(ts-last,100);last=ts;let n=0;
+while(acc>=33.3&&n<3){acc-=33.3;n++;if(mode=="video"&&vid.readyState<2)continue;step()}}
+function setScen(s){$("#scen").value=s;mode="sim";vid.pause();reset(s);$("#status").textContent="Mode: simulation. Green = chosen path, faint lines = candidate paths, circles = predicted positions that widen with time."}
+$("#scen").onchange=e=>setScen(e.target.value);
+$("#simBtn").onclick=()=>setScen($("#scen").value);
+$("#resetBtn").onclick=()=>{mode=="sim"?reset(scen):(vid.currentTime=0,tracks=[],pg=null)};
+$("#pauseBtn").onclick=e=>{paused=!paused;e.target.textContent=paused?"Resume":"Pause";if(mode=="video")paused?vid.pause():vid.play()};
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;
+try{vid.src=URL.createObjectURL(f)}catch(x){$("#status").textContent="Could not read that video file.";return}
+vid.onerror=()=>{$("#status").textContent="This browser could not decode that video. Try an MP4 (H.264) file."};
+vid.onloadedmetadata=()=>{mode="video";pg=null;tracks=[];reset(scen);mode="video";vid.play().catch(()=>{});
+$("#status").textContent="Mode: your video ("+vid.videoWidth+"×"+vid.videoHeight+", "+vid.duration.toFixed(0)+" s). Threshold, tracker and planner are calibrating to this footage. Orange boxes are tracked road users."}};
+for(const[id,o]of[["hz","hzv"],["mg","mgv"],["sens","sensv"],["sky","skyv"]])$("#"+id).oninput=e=>{$("#"+o).textContent=e.target.value};
+const SC=[["village","Unmarked village road","Narrow road, potholes, a slow bullock cart and a parked tractor."],["junction","Urban intersection, no signals","Rickshaws, two-wheelers and pedestrians entering from every arm."],["highway","Highway merge","Slow truck ahead while fast traffic overtakes from behind."],["market","Dense market","Pushcarts and pedestrians share the carriageway at low speed."],["cattle","Cattle crossing","A cow steps out at a random moment: brake or swerve."]];
+$("#scGrid").innerHTML=SC.map((s,i)=>`<div class="card"><div class="n">SCENARIO ${i+1}</div><h3>${s[1]}</h3><p>${s[2]}</p><p style="margin-top:10px"><button class="btn ghost" data-s="${s[0]}">Run in demo</button></p></div>`).join("");
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{setScen(b.dataset.s);location.hash="demo"});
+reset("village");hud();requestAnimationFrame(ts=>{last=ts;loop(ts)});
+</script>
+</body>
+</html>
